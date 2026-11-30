@@ -1,39 +1,29 @@
-import java.util.*;
-
 class Solution {
-    private static int[][] ARR;
-    private static int[] answer = new int[2];
+    int[] answer = new int[2];
     
     public int[] solution(int[][] arr) {
-        ARR = arr;
-        compress(0, 0, arr.length);
+        compress(arr, 0, 0, arr.length);
         return answer;
     }
     
-    private void compress(int x, int y, int n) {
-        int start = ARR[x][y];
+    private void compress(int[][] arr, int row, int col, int size) {
+        int value = arr[row][col];
         
-        if(n == 1) {
-            answer[start]++;
-            return;
-        }
-        
-        A: for(int i = 0; i < n; i++) {
-            for(int j = 0; j < n; j++) {
-                if(start != ARR[x+i][y+j]) {
-                    start = ARR[x+i][y+j];
-                    break A;
+        for(int i = row; i < row + size; i++) {
+            for(int j = col; j < col + size; j++) {
+                if(arr[i][j] != value) {
+                    
+                    int half = size / 2;
+                    compress(arr, row, col, half);
+                    compress(arr, row + half, col, half);
+                    compress(arr, row, col + half, half);
+                    compress(arr, row + half, col + half, half);
+                    
+                    return;
                 }
             }
         }
         
-        if(start == ARR[x][y]) {
-            answer[start]++;
-        } else {
-            compress(x, y, n/2);
-            compress(x+n/2, y, n/2);
-            compress(x, y+n/2, n/2);
-            compress(x+n/2, y+n/2, n/2);
-        }
+        answer[value]++;
     }
 }
