@@ -8,9 +8,8 @@ class Solution {
             
             int headCompare = parsedA[0].compareTo(parsedB[0]);
             
-            if(headCompare != 0) {
+            if(headCompare != 0)
                return headCompare;
-            } 
             
             int numberA = Integer.parseInt(parsedA[1]);
             int numberB = Integer.parseInt(parsedB[1]);
